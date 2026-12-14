@@ -81,28 +81,27 @@ This project takes the opposite approach:
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph App["Android app"]
+        direction LR
         UI["MainActivity<br/>4 tabs · UI drawn in code"]
         LINK["PumpLink<br/>live connection while the screen is on"]
         JOB["SampleJob · Arkaplan<br/>one sample every 10–15 min in the background"]
         CORE["Thermo · EnergyLog · Kayit · Ariza<br/>automation · energy · full log · faults"]
-        IDS{"Ids<br/>which transport?"}
         UI <--> LINK
         LINK --> CORE
         JOB --> CORE
-        LINK --> IDS
-        JOB --> IDS
     end
 
+    App --> IDS{"Ids<br/>which transport?"}
     IDS -- "lite · at home" --> LAN["Tuya.java<br/>protocol 3.4 · TCP 6668"]
     IDS -- "lite · away" --> API["Cloud.java<br/>OpenAPI · HMAC-SHA256"]
     IDS -- "sdk" --> SDK["TuyaRemote<br/>Tuya App SDK"]
 
-    LAN --> HP(("Heat pump<br/>Wi-Fi module"))
     API --> TC["Tuya cloud"]
-    SDK --> HP
     SDK --> TC
+    LAN --> HP(("Heat pump<br/>Wi-Fi module"))
+    SDK --> HP
     TC --> HP
 ```
 
