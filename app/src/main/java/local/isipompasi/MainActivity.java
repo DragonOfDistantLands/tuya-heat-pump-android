@@ -799,7 +799,7 @@ public final class MainActivity extends Activity implements PumpLink.Listener {
             refreshFirmwareHint();
         }
         buildDeviceInfo(page);
-        buildAbout(page);
+        if (Hakkinda.GELISTIRICI_SATIRI) buildAbout(page);
         return page;
     }
 
