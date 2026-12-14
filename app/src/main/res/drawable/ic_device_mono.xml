@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome layer for themed icons: outline of the same unit, so the fan stays readable when tinted. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M13,21h74a7,7 0 0 1 7,7v45a7,7 0 0 1 -7,7h-74a7,7 0 0 1 -7,-7v-45a7,7 0 0 1 7,-7z" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3"
+        android:pathData="M17,50.5a19,19 0 1 0 38,0a19,19 0 1 0 -38,0z" />
+    <path android:fillColor="#FF000000" android:pathData="M36,50.5C30,44.5 30.5,37 36,34.5C41.5,37 42,44.5 36,50.5z" />
+    <group android:pivotX="36" android:pivotY="50.5" android:rotation="120">
+        <path android:fillColor="#FF000000" android:pathData="M36,50.5C30,44.5 30.5,37 36,34.5C41.5,37 42,44.5 36,50.5z" />
+    </group>
+    <group android:pivotX="36" android:pivotY="50.5" android:rotation="240">
+        <path android:fillColor="#FF000000" android:pathData="M36,50.5C30,44.5 30.5,37 36,34.5C41.5,37 42,44.5 36,50.5z" />
+    </group>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M67,40h18 M67,50.5h18 M67,61h18" />
+</vector>

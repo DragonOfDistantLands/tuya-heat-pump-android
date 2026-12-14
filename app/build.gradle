@@ -1,0 +1,112 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Everything that belongs to one installation lives in secrets.properties, which is git-ignored.
+// Copy secrets.properties.example and fill it in. A missing file still builds: the Tuya keys read
+// "MISSING", the device fields stay empty and the release build is signed with the debug key.
+def secrets = new Properties()
+def secretsFile = rootProject.file('secrets.properties')
+if (secretsFile.exists()) {
+    secretsFile.withReader('UTF-8') { secrets.load(it) }
+}
+def secret = { String name, String fallback = '' -> (secrets.getProperty(name) ?: fallback).trim() }
+def javaString = { String v -> '"' + v.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+def hasKeystore = !secret('KEYSTORE_FILE').isEmpty()
+
+android {
+    namespace 'local.isipompasi'
+    compileSdk 35
+
+    defaultConfig {
+        // The Tuya AppKey is bound to this id and to the signing certificate's SHA-256.
+        applicationId secret('APPLICATION_ID', 'com.aslabs.isipompasi')
+        minSdk 31
+        targetSdk 34
+        versionCode 2
+        versionName '2.0'
+        ndk { abiFilters 'arm64-v8a' }
+
+        // Read by Device.java. Only the "lite" flavour uses them.
+        buildConfigField 'String', 'DEVICE_ID', javaString(secret('DEVICE_ID'))
+        buildConfigField 'String', 'DEVICE_LOCAL_KEY', javaString(secret('DEVICE_LOCAL_KEY'))
+        buildConfigField 'String', 'DEVICE_IP', javaString(secret('DEVICE_IP', '192.168.1.100'))
+        buildConfigField 'String', 'CLOUD_ENDPOINT', javaString(secret('CLOUD_ENDPOINT', 'https://openapi.tuyaeu.com'))
+        buildConfigField 'String', 'CLOUD_CLIENT_ID', javaString(secret('CLOUD_CLIENT_ID'))
+        buildConfigField 'String', 'CLOUD_SECRET', javaString(secret('CLOUD_SECRET'))
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // One code base, two ways to reach the heat pump:
+    //   sdk   Tuya App SDK: account sign-in, pairing, push updates, firmware (OTA) queries.
+    //   lite  No third-party code at all: the app's own Tuya 3.4 LAN client, OpenAPI when away.
+    flavorDimensions = ['transport']
+    productFlavors {
+        sdk {
+            dimension 'transport'
+            manifestPlaceholders = [
+                    TUYA_APPKEY   : secret('TUYA_APPKEY', 'MISSING'),
+                    TUYA_APPSECRET: secret('TUYA_APPSECRET', 'MISSING'),
+            ]
+        }
+        lite {
+            dimension 'transport'
+            applicationIdSuffix '.lite'
+            versionNameSuffix '-lite'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile rootProject.file(secret('KEYSTORE_FILE'))
+                storeType secret('KEYSTORE_TYPE', 'pkcs12')
+                storePassword secret('KEYSTORE_PASSWORD')
+                keyAlias secret('KEY_ALIAS')
+                keyPassword secret('KEY_PASSWORD', secret('KEYSTORE_PASSWORD'))
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            if (hasKeystore) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    packagingOptions {
+        pickFirst 'lib/*/libc++_shared.so'
+        pickFirst 'lib/*/liblog.so'
+    }
+}
+
+dependencies {
+    // The security AAR is generated per app on the Tuya developer platform; see app/libs/README.md.
+    sdkImplementation fileTree(dir: 'libs', include: ['*.aar'])
+    sdkImplementation 'com.alibaba:fastjson:1.1.67.android'
+    sdkImplementation 'com.squareup.okhttp3:okhttp-urlconnection:3.14.9'
+    sdkImplementation 'com.thingclips.smart:thingsmart:7.11.0'
+}
+
+// thingsmart-asynclib depends on a SNAPSHOT annotation library that is in none of Tuya's public
+// repositories; it is not needed at run time.
+configurations.configureEach {
+    exclude group: 'com.thingclips.smart', module: 'thingsmart-modularCampAnno'
+}

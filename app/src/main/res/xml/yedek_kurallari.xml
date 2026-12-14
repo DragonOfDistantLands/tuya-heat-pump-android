@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android'in kendi Google yedeği (günde bir, şarjda ve Wi-Fi'de) ve telefondan telefona aktarım.
+     Yalnızca kayıtlar ve ayarlar: Tuya kitinin oturum/cihaz dosyaları, Tuya hesap bilgisi ("tuya")
+     ve Drive yedek yerinin izni ("yedek") konmaz; yeni telefonda bir kez giriş yapılır. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="enerji.csv" />
+        <include domain="file" path="sicaklik.csv" />
+        <include domain="sharedpref" path="enerji.xml" />
+        <include domain="sharedpref" path="fatura.xml" />
+        <include domain="sharedpref" path="otomasyon.xml" />
+        <include domain="sharedpref" path="ariza.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="enerji.csv" />
+        <include domain="file" path="sicaklik.csv" />
+        <include domain="sharedpref" path="enerji.xml" />
+        <include domain="sharedpref" path="fatura.xml" />
+        <include domain="sharedpref" path="otomasyon.xml" />
+        <include domain="sharedpref" path="ariza.xml" />
+    </device-transfer>
+</data-extraction-rules>

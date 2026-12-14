@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arıza defteri: spiralli defter (çizgi çizim; renk koddan verilir, bildirimde beyaz) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round"
+        android:pathData="M8,3h10a2,2 0 0,1 2,2v14a2,2 0 0,1 -2,2h-10a2,2 0 0,1 -2,-2v-14a2,2 0 0,1 2,-2z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4,7.5h4M4,12h4M4,16.5h4M10.5,8h6M10.5,12h6M10.5,16h4" />
+</vector>

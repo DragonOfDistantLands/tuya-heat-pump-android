@@ -1,0 +1,33 @@
+# --- secrets: never commit ---
+secrets.properties
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.aar
+device.local.json
+tuya-anahtar.txt
+google-services.json
+
+# --- build output ---
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.cxx/
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- recorded data ---
+*.csv
+*.jsonl

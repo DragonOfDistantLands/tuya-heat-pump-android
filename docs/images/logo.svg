@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Isı Pompası logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F5F1"/>
+      <stop offset="1" stop-color="#E4E1DB"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bg)"/>
+  <g transform="translate(18 18) scale(0.84)">
+    <path fill="#1B2128" d="M16,79h11v6h-11z M73,79h11v6h-11z"/>
+    <path fill="#2B333D" d="M13,21h74a7,7 0 0 1 7,7v45a7,7 0 0 1 -7,7h-74a7,7 0 0 1 -7,-7v-45a7,7 0 0 1 7,-7z"/>
+    <circle cx="36" cy="50.5" r="21" fill="#1B2128" stroke="#F2622E" stroke-width="2.2"/>
+    <g fill="#F2622E">
+      <path d="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z"/>
+      <path d="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z" transform="rotate(120 36 50.5)"/>
+      <path d="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z" transform="rotate(240 36 50.5)"/>
+    </g>
+    <circle cx="36" cy="50.5" r="3.4" fill="#ECEFF1"/>
+    <path stroke="#8A96A3" stroke-width="2" stroke-linecap="round" d="M66,38h20 M66,44.5h20 M66,51h20 M66,57.5h20 M66,64h20"/>
+    <circle cx="85.1" cy="29.5" r="1.9" fill="#2EAD5B"/>
+  </g>
+</svg>

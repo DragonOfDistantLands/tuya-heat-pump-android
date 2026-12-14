@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- At home: straight to the heat pump on the LAN (TCP 6668). Away: Tuya cloud only, to read this
+         one device and to pass on the user's commands. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To tell Wi-Fi from mobile data (home or cloud path). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- To hear the device's UDP broadcast when its IP address changes. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- So that background sampling resumes after a reboot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Notification when the heat pump reports a fault. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Sampling with the screen off: lets the app ask the user for a battery-optimisation exemption. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/yedek_kurallari"
+        android:icon="@drawable/ic_launcher"
+        android:label="Isı Pompası"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".SampleJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- After a reboot or an update: re-arms background sampling, notifies if battery limits block it. -->
+        <receiver
+            android:name=".Arkaplan"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Command channel for a PC over adb. Guarded by DUMP, which only the adb shell and the
+             system hold, so no other app can send to it. -->
+        <receiver
+            android:name=".Komut"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

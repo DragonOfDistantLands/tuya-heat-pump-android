@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher artwork: an air-to-water outdoor unit, drawn for this project (no manufacturer imagery). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- feet -->
+    <path android:fillColor="#FF1B2128" android:pathData="M16,79h11v6h-11z M73,79h11v6h-11z" />
+    <!-- cabinet -->
+    <path
+        android:fillColor="#FF2B333D"
+        android:pathData="M13,21h74a7,7 0 0 1 7,7v45a7,7 0 0 1 -7,7h-74a7,7 0 0 1 -7,-7v-45a7,7 0 0 1 7,-7z" />
+    <!-- fan opening -->
+    <path
+        android:fillColor="#FF1B2128"
+        android:strokeColor="#FFF2622E"
+        android:strokeWidth="2.2"
+        android:pathData="M15,50.5a21,21 0 1 0 42,0a21,21 0 1 0 -42,0z" />
+    <!-- three blades -->
+    <path android:fillColor="#FFF2622E" android:pathData="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z" />
+    <group android:pivotX="36" android:pivotY="50.5" android:rotation="120">
+        <path android:fillColor="#FFF2622E" android:pathData="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z" />
+    </group>
+    <group android:pivotX="36" android:pivotY="50.5" android:rotation="240">
+        <path android:fillColor="#FFF2622E" android:pathData="M36,50.5C29,44 29.5,35 36,32C42.5,35 43,44 36,50.5z" />
+    </group>
+    <!-- hub -->
+    <path android:fillColor="#FFECEFF1" android:pathData="M32.6,50.5a3.4,3.4 0 1 0 6.8,0a3.4,3.4 0 1 0 -6.8,0z" />
+    <!-- louvres -->
+    <path
+        android:strokeColor="#FF8A96A3"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M66,38h20 M66,44.5h20 M66,51h20 M66,57.5h20 M66,64h20" />
+    <!-- status light -->
+    <path android:fillColor="#FF2EAD5B" android:pathData="M83.2,29.5a1.9,1.9 0 1 0 3.8,0a1.9,1.9 0 1 0 -3.8,0z" />
+</vector>
